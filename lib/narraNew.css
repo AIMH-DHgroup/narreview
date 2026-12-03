@@ -1622,6 +1622,11 @@ textarea {
 	overflow: hidden;
 }
 
+#workspace #descArea {
+	resize: vertical;
+	overflow-y: hidden;
+}
+
 input {
 	text-align: center;
 	border: 1px solid #bbb;	
