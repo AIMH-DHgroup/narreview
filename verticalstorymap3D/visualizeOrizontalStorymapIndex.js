@@ -9,6 +9,23 @@ var preview = url.searchParams.get("preview")
 var sketchfabApis = {};
 var map= L.map($(".storymap-map")[0], {zoomControl: false, scrollWheelZoom: false}).setView([44, -120], 4);
 
+function getEventMapCenter(event, fallbackCenter) {
+	var center = event && event.mapCenter;
+	if (!center || center.lat === undefined || center.lng === undefined
+		|| center.lat === null || center.lng === null
+		|| center.lat === '' || center.lng === '') {
+		return fallbackCenter;
+	}
+
+	var lat = Number(center.lat);
+	var lng = Number(center.lng);
+	if (!isFinite(lat) || !isFinite(lng) || lat < -90 || lat > 90) {
+		return fallbackCenter;
+	}
+
+	return {lat: lat, lng: lng};
+}
+
 function resolveStorymapImageUrl(imageUrl) {
 	if (typeof imageUrl !== "string" || imageUrl === "") return imageUrl;
 
@@ -467,19 +484,21 @@ $.ajax({
 				
 				
 				
+				var eventBounds = layers["layerPoligonEv"+numberScene].layer.getBounds();
+				var sceneCenter = getEventMapCenter(result.events[i], eventBounds.getCenter());
+
 				if(result.events[i].hasOwnProperty('mapZoom') && result.events[i].mapZoom != "") {
 				//not auto zoom
 				console.log(result.events[i].mapZoom)
 
 					
-					scenes["scene"+numberScene] = {"lat" : layers["layerPoligonEv"+numberScene].layer.getBounds().getCenter().lat, "lng" : layers["layerPoligonEv"+numberScene].layer.getBounds().getCenter().lng, "zoom" : result.events[i].mapZoom, "name" : result.events[i].text.headline, layers : [layers.layerOSM, layers["layerPoligonEv"+numberScene]]}
+					scenes["scene"+numberScene] = {"lat" : sceneCenter.lat, "lng" : sceneCenter.lng, "zoom" : Number(result.events[i].mapZoom), "name" : result.events[i].text.headline, layers : [layers.layerOSM, layers["layerPoligonEv"+numberScene]]}
 
 				// auto zoom
 				} else {
 					
-					var boundsPolygon= layers["layerPoligonEv"+numberScene].layer.getBounds()
-					var autozoomOnPolygon = map.getBoundsZoom(boundsPolygon);			
-					scenes["scene"+numberScene] = {"lat" : layers["layerPoligonEv"+numberScene].layer.getBounds().getCenter().lat, "lng" : layers["layerPoligonEv"+numberScene].layer.getBounds().getCenter().lng, "zoom" : autozoomOnPolygon-1, "name" : result.events[i].text.headline, layers : [layers.layerOSM, layers["layerPoligonEv"+numberScene]]}
+					var autozoomOnPolygon = map.getBoundsZoom(eventBounds);
+					scenes["scene"+numberScene] = {"lat" : sceneCenter.lat, "lng" : sceneCenter.lng, "zoom" : autozoomOnPolygon-1, "name" : result.events[i].text.headline, layers : [layers.layerOSM, layers["layerPoligonEv"+numberScene]]}
 
 				}
 				
