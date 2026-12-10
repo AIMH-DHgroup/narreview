@@ -10,6 +10,8 @@ images/*.gif
 !images/michelle.jpg
 !images/nasa.jpg
 !images/squid.jpg
+# Background used by slide events; keep it tracked
+!images/slideBlack.png
 
 
 TempJson/
