@@ -143,6 +143,11 @@ if ($action === 'upload') {
 	if ($storedExtension === false) {
 		json_error_response('Unsupported file type. Please upload an image, PDF, or Word/Office document.', 400);
 	}
+	$citation = post_param('citation', '');
+	if (!is_string($citation)) {
+		json_error_response('Invalid document citation', 400);
+	}
+	$citation = trim($citation);
 
 	do {
 		$storedName = 'source-' . bin2hex(random_bytes(16)) . '.' . $storedExtension;
@@ -157,6 +162,7 @@ if ($action === 'upload') {
 	$source = array(
 		'name' => $originalName,
 		'path' => $storage['relativeDirectory'] . '/' . $storedName,
+		'citation' => $citation,
 	);
 
 	if (pg_query('BEGIN') === false) {
