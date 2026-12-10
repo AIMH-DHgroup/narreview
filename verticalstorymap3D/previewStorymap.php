@@ -74,8 +74,8 @@
             <section data-scene="scene1" id="scene1" data-background="" class="sectionSlide" data-number-scene="1">
 			
                 <div class="fullscreen text-center">
-					<div aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100vw; height: 80px; background: #fff; z-index: 1090; pointer-events: none;"></div>
-					<img src="../img/Narratia_logo.png" alt="Narratia" style="position: fixed; top: 16px; left: 16px; width: 260px; max-width: 32vw; height: auto; z-index: 1100; pointer-events: none;">
+					<div aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100vw; height: 111px; background: #fff; z-index: 1090; pointer-events: none;"></div>
+					<img src="../img/Narratia_logo.png" alt="Narratia" style="position: fixed; top: 16px; left: 16px; width: 360px; max-width: 32vw; height: auto; z-index: 1100; pointer-events: none;">
 					
 					<h1 class="display-4 d-flex justify-content-center" id="titleSlide"></h1>
 					<small class="d-flex justify-content-center" id="subTitleSlide">
