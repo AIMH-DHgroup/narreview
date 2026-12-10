@@ -2076,8 +2076,46 @@ h5 {
 .nr-narrative-source-row {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 12px;
 	margin: 8px 0;
+}
+
+.nr-narrative-source-list-entry {
+	padding: 12px 0;
+	border-bottom: 1px solid #d5d5d5;
+}
+
+.nr-narrative-source-file-control {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.js-narrative-source-file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.nr-narrative-source-file-name {
+	overflow-wrap: anywhere;
+}
+
+.js-narrative-source-citation {
+	flex: 1 1 100%;
+	min-width: 0;
+	text-align: left !important;
+}
+
+.nr-narrative-source-upload-row .js-remove-narrative-source-upload {
+	margin-left: auto;
 }
 
 .nr-narrative-source-name {
@@ -2085,7 +2123,14 @@ h5 {
 	overflow-wrap: anywhere;
 }
 
-.nr-narrative-source-pending-delete .nr-narrative-source-name {
+.nr-narrative-source-citation {
+	flex: 1 1 100%;
+	overflow-wrap: anywhere;
+	font-size: 0.9em;
+}
+
+.nr-narrative-source-pending-delete .nr-narrative-source-name,
+.nr-narrative-source-pending-delete .nr-narrative-source-citation {
 	opacity: 0.55;
 	text-decoration: line-through;
 }
