@@ -1288,7 +1288,7 @@ div#dropdown-menu-header {
     max-width: 60%;
 }
 
-#buttonSaveTitle, #cover-page {
+#buttonSaveTitle, #cover-page, #narrative-sources {
 	position: relative;
 	flex-shrink: 0;
 	font-size: 14px;
@@ -1327,11 +1327,11 @@ div#dropdown-menu-header {
 	vertical-align: top;
 }
 
-#buttonSaveTitle:hover, #cover-page:hover {
+#buttonSaveTitle:hover, #cover-page:hover, #narrative-sources:hover {
 	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
 }
 
-#buttonSaveTitle:active, #cover-page:active {
+#buttonSaveTitle:active, #cover-page:active, #narrative-sources:active {
 	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
 	box-shadow: 1px 1px 2px grey;
 	transform: translateY(1px);
@@ -2062,6 +2062,32 @@ h5 {
 .modal-content {
 	margin: 10% auto 0 auto;
 	width: 40%;
+}
+
+.nr-narrative-sources-modal .modal-content {
+	width: min(720px, 92vw);
+}
+
+.nr-narrative-sources-content {
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.nr-narrative-source-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.nr-narrative-source-name {
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+.nr-narrative-source-pending-delete .nr-narrative-source-name {
+	opacity: 0.55;
+	text-decoration: line-through;
 }
 
 .modal-dialog {

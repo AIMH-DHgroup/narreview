@@ -1413,8 +1413,8 @@ body.narrreview-narratia-editor :is(#event-type-buttons, #three-d-event-options)
 }
 
 /* Quiet utilities; preserve compact icon hit areas and Font Awesome metrics. */
-body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page),
-body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page):focus-visible {
+body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page, #narrative-sources),
+body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page, #narrative-sources):focus-visible {
     background-color: transparent !important;
     border-color: transparent !important;
     color: var(--nr-ink) !important;
@@ -1422,7 +1422,7 @@ body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSav
     box-shadow: none !important;
 }
 
-body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page):is(:hover, :active) {
+body.narrreview-narratia-editor :is(#settingsDropdown, #helpStorymap, #buttonSaveTitle, #cover-page, #narrative-sources):is(:hover, :active) {
     background-color: var(--nr-surface-sunken) !important;
     border-color: transparent !important;
     color: var(--nr-ink) !important;

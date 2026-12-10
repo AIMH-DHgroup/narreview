@@ -13,5 +13,6 @@ images/*.gif
 # Background used by slide events; keep it tracked
 !images/slideBlack.png
 
+Documents/
 
 TempJson/
